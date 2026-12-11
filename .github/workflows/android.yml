@@ -150,6 +150,8 @@ jobs:
           assert isinstance(data,list) and len(data)>500 and 'baseStats' in data[0], 'Catálogo inválido'
           print('Entradas del catálogo:',len(data))
           PYTHON
+      - name: Configurar SDK Android
+        uses: android-actions/setup-android@v3
       - name: Instalar SDK Android
         run: sdkmanager "platforms;android-35" "build-tools;34.0.0"
       - name: Compilar APK
